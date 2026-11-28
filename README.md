@@ -55,11 +55,46 @@ Check current prices and limits on each provider's website.
 /plugin install segforall-nnunet@segforall
 ```
 
-4. Restart Claude Code. Open it in the folder of your project and ask, for example:
-
-> I want to train a model to segment the mandible on panoramic radiographs. My images are in the folder `data`.
+4. Restart Claude Code.
 
 If you prefer your system terminal, use `claude plugin marketplace add segforall/segforall` and `claude plugin install segforall-nnunet@segforall`.
+
+### How to use
+
+Open Claude Code in your project folder (where your images and annotations are). Type the command below, followed by your goal:
+
+```
+/segforall-nnunet:segforall-nnunet
+```
+
+Or copy this prompt and replace the parts in brackets:
+
+```
+Use the segforall-nnunet skill. I want to train a model to segment [structure] on [type of image], for research.
+My images are in the folder [folder] and the annotations in [folder].
+The dataset comes from [source and license]. I have until [date] and I use Google Colab [free or paid plan].
+Please guide me step by step.
+```
+
+If you do not know an answer, say so: the assistant will help you find out.
+
+| Step | What the assistant does | What you do |
+|---|---|---|
+| 1. Your experience | Asks three short questions | Answer honestly; you can ask for more or less explanation at any time |
+| 2. Goal | Asks about the structure, the data and the deadline | Confirm the success criteria **before** training |
+| 3. Dataset | Inspects images and annotations and reports problems | Decide how to handle each one |
+| 4. Test set | Sets test images aside | Do not change the list after training starts |
+| 5. Notebook | Writes the Colab notebook and says which files to upload to Google Drive | Upload the files, open the notebook on Colab, choose a GPU and run the cells in order |
+| 6. Training | Helps you read the logs and solve errors | Paste the error messages or share the log files |
+| 7. Results and records | Summarizes results, decisions and AI use | Check the images and numbers before using them |
+
+Other useful requests:
+
+- *"Inspect my dataset before we do anything else."*
+- *"My Colab session stopped during training. Here is the log. What should I do?"*
+- *"Explain these results in plain words."*
+
+If the session ends, reopen Claude Code in the same folder and ask it to continue from the project files (such as `OBJETIVO.md`, where your goal is recorded).
 
 ### Before you start
 
@@ -122,11 +157,46 @@ Consulte os preços e limites atuais no site de cada serviço.
 /plugin install segforall-nnunet@segforall
 ```
 
-4. Reinicie o Claude Code. Abra-o na pasta do seu projeto e peça, por exemplo:
-
-> Quero treinar um modelo para segmentar a mandíbula em radiografias panorâmicas. Minhas imagens estão na pasta `dados`.
+4. Reinicie o Claude Code.
 
 Se preferir o terminal do sistema, use `claude plugin marketplace add segforall/segforall` e `claude plugin install segforall-nnunet@segforall`.
+
+### Como usar
+
+Abra o Claude Code na pasta do seu projeto (onde estão as imagens e as anotações). Digite o comando abaixo, seguido do seu objetivo:
+
+```
+/segforall-nnunet:segforall-nnunet
+```
+
+Ou copie este prompt e troque o que está entre colchetes:
+
+```
+Use a skill segforall-nnunet. Quero treinar um modelo para segmentar [estrutura] em [tipo de imagem], para pesquisa.
+Minhas imagens estão na pasta [pasta] e as anotações em [pasta].
+O conjunto de dados vem de [origem e licença]. Tenho até [data] e uso o Google Colab [plano gratuito ou pago].
+Conduza-me passo a passo, em português.
+```
+
+Se não souber responder algo, diga: o assistente ajuda a descobrir.
+
+| Etapa | O que o assistente faz | O que você faz |
+|---|---|---|
+| 1. Sua experiência | Faz três perguntas curtas | Responda com sinceridade; pode pedir mais ou menos explicação a qualquer momento |
+| 2. Objetivo | Pergunta sobre a estrutura, os dados e o prazo | Confirme os critérios de sucesso **antes** do treino |
+| 3. Conjunto de dados | Inspeciona imagens e anotações e relata problemas | Decida o que fazer com cada um |
+| 4. Teste | Separa as imagens de teste | Não mude a lista depois que o treino começar |
+| 5. Notebook | Escreve o notebook do Colab e diz quais arquivos enviar ao Google Drive | Envie os arquivos, abra o notebook no Colab, escolha uma GPU e rode as células em ordem |
+| 6. Treino | Ajuda a ler os registros e resolver erros | Cole as mensagens de erro ou compartilhe os arquivos de registro |
+| 7. Resultados e registros | Resume resultados, decisões e uso de IA | Confira as imagens e os números antes de usá-los |
+
+Outros pedidos úteis:
+
+- *"Inspecione meu conjunto de dados antes de qualquer outra coisa."*
+- *"Minha sessão do Colab caiu durante o treino. Aqui está o registro. O que faço?"*
+- *"Explique estes resultados em linguagem simples."*
+
+Se a sessão terminar, reabra o Claude Code na mesma pasta e peça para continuar a partir dos arquivos do projeto (como o `OBJETIVO.md`, onde fica registrado o seu objetivo).
 
 ### Antes de começar
 
