@@ -1,0 +1,14 @@
+{
+  "name": "segforall",
+  "description": "SegForAll: plugins that help researchers train medical-image segmentation models.",
+  "owner": {
+    "name": "SegForAll contributors"
+  },
+  "plugins": [
+    {
+      "name": "segforall-nnunet",
+      "source": "./plugin/segforall-nnunet",
+      "description": "Plan, build and supervise an nnU-Net segmentation training on Google Colab (bilingual EN/PT)."
+    }
+  ]
+}

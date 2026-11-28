@@ -1,0 +1,7 @@
+{
+  "name": "segforall-nnunet",
+  "version": "0.1.0",
+  "description": "Plan, build and supervise an nnU-Net segmentation training on Google Colab for a medical-image dataset. Bilingual EN/PT.",
+  "author": { "name": "SegForAll contributors" },
+  "license": "MIT"
+}
