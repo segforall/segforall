@@ -1,9 +1,9 @@
 ---
-name: segforall-nnunet
+name: train
 description: Plan, build and supervise an nnU-Net segmentation training on Google Colab for a public or private medical-image dataset. Use when a researcher without ML engineering support wants to train a segmentation model, asks to plan a training from a dataset, or needs to troubleshoot a running or failed nnU-Net/Colab run. Applies the pitfalls already met in the SegForAll NasalSeg (3D CT) and DenPAR (2D radiograph) rounds.
 ---
 
-# segforall-nnunet
+# segforall:train
 
 # English
 
@@ -16,7 +16,7 @@ Guides a researcher from "I have a dataset and a goal" to a frozen-test, cross-v
 Do the phases in order. Do not skip to the notebook.
 
 ### Setup (before phase 0)
-Find the plugin's `scripts` folder, called `<scripts>` below: try `${CLAUDE_PLUGIN_ROOT}/scripts`; if the variable is empty or comes out literal, use the "Base directory for this skill" line shown when this skill loaded: `<scripts>` is that folder plus `../../scripts`; only as a last resort run `find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" -path "*plugins/cache*segforall-nnunet*/scripts/v4_common/__init__.py"` and take the newest version, using the parent of `v4_common`. Quote every path: it may contain spaces. Every `python -m v4_common.<module>` command in this skill runs as `PYTHONPATH="<scripts>" <python> -m v4_common.<module>` (on Windows PowerShell: `$env:PYTHONPATH="<scripts>"; <python> -m v4_common.<module>`).
+Find the plugin's `scripts` folder, called `<scripts>` below: try `${CLAUDE_PLUGIN_ROOT}/scripts`; if the variable is empty or comes out literal, use the "Base directory for this skill" line shown when this skill loaded: `<scripts>` is that folder plus `../../scripts`; only as a last resort run `find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" -path "*plugins/cache/segforall/segforall/*/scripts/v4_common/__init__.py"` and take the newest version, using the parent of `v4_common`. Quote every path: it may contain spaces. Every `python -m v4_common.<module>` command in this skill runs as `PYTHONPATH="<scripts>" <python> -m v4_common.<module>` (on Windows PowerShell: `$env:PYTHONPATH="<scripts>"; <python> -m v4_common.<module>`).
 Then check the local Python: `PYTHONPATH="<scripts>" python3 -m v4_common.ambiente`. If it exits 1, show the user the missing modules and the commands it prints (when `python3` is not already a virtual environment, they create one with `-m venv` and install into it, because system Pythons such as Homebrew's refuse `pip install`), and run them **only after an explicit yes**. After a venv install, `<python>` is the venv's `bin/python` and replaces `python3` in every later command (shell state does not carry between calls); write it in `OBJETIVO.md`. Otherwise `<python>` is `python3`. Never install `nnunetv2` or `torch` locally; they run only on Colab.
 
 ### 0. Calibrate the user (before anything else)
@@ -121,7 +121,7 @@ Conduz um pesquisador de "tenho um dataset e um objetivo" até uma execução de
 Siga as fases em ordem. Não pule para o notebook.
 
 ### Preparo (antes da fase 0)
-Ache a pasta `scripts` do plugin, chamada `<scripts>` abaixo: tente `${CLAUDE_PLUGIN_ROOT}/scripts`; se a variável vier vazia ou literal, use a linha "Base directory for this skill" mostrada quando esta skill carregou: `<scripts>` é essa pasta mais `../../scripts`; só em último caso rode `find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" -path "*plugins/cache*segforall-nnunet*/scripts/v4_common/__init__.py"` e fique com a versão mais nova, usando a pasta-mãe de `v4_common`. Coloque todo caminho entre aspas: pode ter espaços. Todo comando `python -m v4_common.<módulo>` desta skill roda como `PYTHONPATH="<scripts>" <python> -m v4_common.<módulo>` (no Windows PowerShell: `$env:PYTHONPATH="<scripts>"; <python> -m v4_common.<módulo>`).
+Ache a pasta `scripts` do plugin, chamada `<scripts>` abaixo: tente `${CLAUDE_PLUGIN_ROOT}/scripts`; se a variável vier vazia ou literal, use a linha "Base directory for this skill" mostrada quando esta skill carregou: `<scripts>` é essa pasta mais `../../scripts`; só em último caso rode `find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" -path "*plugins/cache/segforall/segforall/*/scripts/v4_common/__init__.py"` e fique com a versão mais nova, usando a pasta-mãe de `v4_common`. Coloque todo caminho entre aspas: pode ter espaços. Todo comando `python -m v4_common.<módulo>` desta skill roda como `PYTHONPATH="<scripts>" <python> -m v4_common.<módulo>` (no Windows PowerShell: `$env:PYTHONPATH="<scripts>"; <python> -m v4_common.<módulo>`).
 Depois confira o Python local: `PYTHONPATH="<scripts>" python3 -m v4_common.ambiente`. Se sair com código 1, mostre ao usuário os módulos que faltam e os comandos que ele imprime (quando o `python3` ainda não é um ambiente virtual, eles criam um com `-m venv` e instalam nele, pois Pythons de sistema como o do Homebrew recusam `pip install`), e rode-os **só depois de um sim explícito**. Depois de instalar num venv, `<python>` é o `bin/python` dele e substitui `python3` em todos os comandos seguintes (o estado do shell não passa de uma chamada para outra); anote-o no `OBJETIVO.md`. Caso contrário `<python>` é `python3`. Nunca instale `nnunetv2` nem `torch` localmente; eles rodam só no Colab.
 
 ### 0. Calibre o usuário (antes de qualquer coisa)

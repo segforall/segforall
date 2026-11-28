@@ -52,25 +52,25 @@ Check current prices and limits on each provider's website.
 3. Then type:
 
 ```
-/plugin install segforall-nnunet@segforall
+/plugin install segforall@segforall
 ```
 
 4. Restart Claude Code.
 
-If you prefer your system terminal, use `claude plugin marketplace add segforall/segforall` and `claude plugin install segforall-nnunet@segforall`.
+If you prefer your system terminal, use `claude plugin marketplace add segforall/segforall` and `claude plugin install segforall@segforall`.
 
 ### How to use
 
 Open Claude Code in your project folder (where your images and annotations are). Type the command below, followed by your goal:
 
 ```
-/segforall-nnunet:segforall-nnunet
+/segforall:train
 ```
 
 Or copy this prompt and replace the parts in brackets:
 
 ```
-Use the segforall-nnunet skill. I want to train a model to segment [structure] on [type of image], for research.
+Use the segforall:train skill. I want to train a model to segment [structure] on [type of image], for research.
 My images are in the folder [folder] and the annotations in [folder].
 The dataset comes from [source and license]. I have until [date] and I use Google Colab [free or paid plan].
 Please guide me step by step.
@@ -154,25 +154,25 @@ Consulte os preços e limites atuais no site de cada serviço.
 3. Depois digite:
 
 ```
-/plugin install segforall-nnunet@segforall
+/plugin install segforall@segforall
 ```
 
 4. Reinicie o Claude Code.
 
-Se preferir o terminal do sistema, use `claude plugin marketplace add segforall/segforall` e `claude plugin install segforall-nnunet@segforall`.
+Se preferir o terminal do sistema, use `claude plugin marketplace add segforall/segforall` e `claude plugin install segforall@segforall`.
 
 ### Como usar
 
 Abra o Claude Code na pasta do seu projeto (onde estão as imagens e as anotações). Digite o comando abaixo, seguido do seu objetivo:
 
 ```
-/segforall-nnunet:segforall-nnunet
+/segforall:train
 ```
 
 Ou copie este prompt e troque o que está entre colchetes:
 
 ```
-Use a skill segforall-nnunet. Quero treinar um modelo para segmentar [estrutura] em [tipo de imagem], para pesquisa.
+Use a skill segforall:train. Quero treinar um modelo para segmentar [estrutura] em [tipo de imagem], para pesquisa.
 Minhas imagens estão na pasta [pasta] e as anotações em [pasta].
 O conjunto de dados vem de [origem e licença]. Tenho até [data] e uso o Google Colab [plano gratuito ou pago].
 Conduza-me passo a passo, em português.

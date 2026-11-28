@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "segforall-nnunet",
+      "name": "segforall",
       "source": "./plugin/segforall-nnunet",
       "description": "Plan, build and supervise an nnU-Net segmentation training on Google Colab (bilingual EN/PT)."
     }

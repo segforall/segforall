@@ -1,4 +1,4 @@
-# segforall-nnunet
+# segforall
 
 # English
 
@@ -8,10 +8,10 @@ A Claude Code plugin that guides a researcher from "I have a dataset and a goal"
 
 ```
 /plugin marketplace add segforall/segforall
-/plugin install segforall-nnunet
+/plugin install segforall@segforall
 ```
 
-Or in one step (Claude Code 2.1.275 or later): `/plugin install segforall-nnunet --marketplace segforall/segforall`
+Or in one step (Claude Code 2.1.275 or later): `/plugin install segforall@segforall --marketplace segforall/segforall`
 
 **Requirements:** Python 3 on your computer. The skill checks it (`python -m v4_common.ambiente`) and asks before installing `numpy`, `scipy`, `SimpleITK` and `Pillow`. It never installs `nnunetv2` or `torch` locally; they run only on Colab.
 
@@ -25,10 +25,10 @@ Um plugin do Claude Code que conduz um pesquisador de "tenho um dataset e um obj
 
 ```
 /plugin marketplace add segforall/segforall
-/plugin install segforall-nnunet
+/plugin install segforall@segforall
 ```
 
-Ou em um passo só (Claude Code 2.1.275 ou superior): `/plugin install segforall-nnunet --marketplace segforall/segforall`
+Ou em um passo só (Claude Code 2.1.275 ou superior): `/plugin install segforall@segforall --marketplace segforall/segforall`
 
 **Requisitos:** Python 3 no seu computador. A skill confere (`python -m v4_common.ambiente`) e pergunta antes de instalar `numpy`, `scipy`, `SimpleITK` e `Pillow`. Ela nunca instala `nnunetv2` nem `torch` localmente; eles rodam só no Colab.
 
