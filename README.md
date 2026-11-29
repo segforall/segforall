@@ -16,7 +16,7 @@ SegForAll is a **plugin for Claude Code** (an AI assistant made by Anthropic). I
 
 ### How it helps health researchers
 
-You talk to the assistant in plain language, in English or Portuguese. It does the technical work, and **you make the decisions**. With the plugin, it:
+You talk to the assistant in plain language, in your own language. It does the technical work, and **you make the decisions**. With the plugin, it:
 
 1. asks how much you already know and adjusts its explanations;
 2. helps you define the goal and, before training, the success criteria;
@@ -30,6 +30,15 @@ You talk to the assistant in plain language, in English or Portuguese. It does t
 10. keeps a record of decisions and of AI use, and drafts a report for an article, which you complete.
 
 You still need images that **have already been annotated** (the structures outlined) by someone qualified. The plugin does not annotate images for you.
+
+### What it covers
+
+- **Input formats for conversion:** one image file per case or one folder per DICOM series; masks as one file per case (including 3D Slicer `.seg.nrrd`), one binary mask per structure, or 2D images. DICOM SEG, RTSTRUCT and polygon files are **not supported**.
+- **Annotation review:** points out suspicious cases and, after training, crosses them with the cross-validation results. An expert decides; the data are not changed.
+- **Training notebook:** segmentation of labelled structures in 2D or 3D. For instances, keypoints or thin lines there is only the example notebook from the 2D radiograph experience, which needs adapting.
+- **Evaluation:** Dice and HD95 for each structure, and a verdict against the criteria you confirmed before training.
+- **Limited Colab budget:** optional early stopping, off by default.
+- **Reporting errors:** when it meets a new error, the assistant may offer to report it as a **public** issue on this repository, under your GitHub account. It shows you the text first and sends it only if you say yes.
 
 ### What you will need
 
@@ -122,7 +131,7 @@ O SegForAll é um **plugin para o Claude Code** (um assistente de IA da Anthropi
 
 ### Como ele ajuda pesquisadores da saúde
 
-Você conversa com o assistente em linguagem comum, em português ou inglês. Ele faz o trabalho técnico, e **as decisões são suas**. Com o plugin, ele:
+Você conversa com o assistente em linguagem comum, no seu idioma. Ele faz o trabalho técnico, e **as decisões são suas**. Com o plugin, ele:
 
 1. pergunta o quanto você já sabe e ajusta as explicações;
 2. ajuda a definir o objetivo e, antes do treino, os critérios de sucesso;
@@ -136,6 +145,15 @@ Você conversa com o assistente em linguagem comum, em português ou inglês. El
 10. mantém um registro das decisões e do uso de IA e rascunha um relatório para artigo, que você completa.
 
 Você ainda precisa de imagens **já anotadas** (com as estruturas contornadas) por alguém qualificado. O plugin não anota as imagens por você.
+
+### O que ele cobre
+
+- **Formatos aceitos na conversão:** um arquivo de imagem por caso ou uma pasta por série DICOM; máscaras em um arquivo por caso (inclusive `.seg.nrrd` do 3D Slicer), uma máscara binária por estrutura ou imagens 2D. DICOM SEG, RTSTRUCT e arquivos de polígonos **não são aceitos**.
+- **Revisão de anotações:** aponta casos suspeitos e, depois do treino, cruza-os com os resultados da validação cruzada. Quem decide é um especialista; os dados não são alterados.
+- **Notebook de treino:** segmentação de estruturas rotuladas em 2D ou 3D. Para instâncias, pontos-chave ou linhas finas há apenas o notebook de exemplo da experiência com radiografias 2D, que precisa ser adaptado.
+- **Avaliação:** Dice e HD95 de cada estrutura e um veredito segundo os critérios que você confirmou antes do treino.
+- **Orçamento limitado no Colab:** parada antecipada opcional, desligada por padrão.
+- **Relato de erros:** diante de um erro novo, o assistente pode propor comunicá-lo como issue **pública** neste repositório, com a sua conta do GitHub. Ele mostra o texto antes e só envia se você disser sim.
 
 ### O que você vai precisar
 
