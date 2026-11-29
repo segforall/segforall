@@ -34,20 +34,23 @@ def assert_disjoint(test_ids: list[str], folds: list[dict[str, list[str]]]) -> N
         raise ValueError(f"ids de teste presentes nos folds de treino: {clash}")
 
 
-def _digest(test_ids: list[str], folds: list[dict[str, list[str]]], criteria_path: Path) -> str:
-    payload = json.dumps({"test": test_ids, "folds": folds}, sort_keys=True).encode()
+def _digest(test_ids: list[str], folds: list[dict[str, list[str]]], criteria_path: Path, casos: dict | None = None) -> str:
+    dados = {"test": test_ids, "folds": folds, **({"casos": casos} if casos else {})}  # sem casos, o hash das rodadas antigas nao muda
+    payload = json.dumps(dados, sort_keys=True).encode()
     return hashlib.sha256(payload + Path(criteria_path).read_bytes()).hexdigest()
 
 
-def freeze_split(test_ids: list[str], folds: list[dict[str, list[str]]], criteria_path: Path, out_json: Path) -> str:
+def freeze_split(test_ids: list[str], folds: list[dict[str, list[str]]], criteria_path: Path, out_json: Path,
+                 casos: dict[str, str] | None = None) -> str:
     """Grava ids e hash (ids + bytes do arquivo de criterios); devolve o hash."""
     assert_disjoint(test_ids, folds)
-    h = _digest(sorted(test_ids), folds, criteria_path)
-    Path(out_json).write_text(json.dumps({"test": sorted(test_ids), "folds": folds, "sha256": h}, indent=2) + "\n")
+    h = _digest(sorted(test_ids), folds, criteria_path, casos)
+    dados = {"test": sorted(test_ids), "folds": folds, **({"casos": casos} if casos else {}), "sha256": h}
+    Path(out_json).write_text(json.dumps(dados, indent=2) + "\n")
     return h
 
 
 def verify_frozen(out_json: Path, criteria_path: Path) -> None:
     data = json.loads(Path(out_json).read_text())
-    if _digest(data["test"], data["folds"], criteria_path) != data["sha256"]:
+    if _digest(data["test"], data["folds"], criteria_path, data.get("casos")) != data["sha256"]:
         raise ValueError("split ou criterios mudaram desde o congelamento")

@@ -4,6 +4,8 @@
 
 A Claude Code plugin that guides a researcher from "I have a dataset and a goal" to a frozen-test, cross-validated nnU-Net segmentation training on Google Colab, with the notebook written for them. It carries the skill, the helper scripts, the notebook template, the custom trainers and a glossary.
 
+**What it also does:** checks files for patient identification, converts common formats to the nnU-Net layout, builds a review page for suspicious annotations, reports where an interrupted training stands, runs the trained model on new cases, drafts a report for an article and, only with your explicit yes, reports a new error as a public GitHub issue. The generic training and prediction notebooks have **not yet been run on Colab**.
+
 **Install**
 
 ```
@@ -20,6 +22,8 @@ Or in one step (Claude Code 2.1.275 or later): `/plugin install segforall@segfor
 # Português
 
 Um plugin do Claude Code que conduz um pesquisador de "tenho um dataset e um objetivo" até um treino de segmentação com nnU-Net no Google Colab, com teste congelado e validação cruzada, com o notebook escrito para ele. Leva a skill, os scripts de apoio, o notebook-modelo, os trainers próprios e um glossário.
+
+**O que ele também faz:** procura identificação de pacientes nos arquivos, converte formatos comuns para o layout do nnU-Net, monta uma página de revisão de anotações suspeitas, informa em que ponto está um treino interrompido, roda o modelo treinado em casos novos, rascunha um relatório para artigo e, só com o seu sim explícito, comunica um erro novo como issue pública no GitHub. Os notebooks genéricos de treino e de predição **ainda não foram executados no Colab**.
 
 **Instalação**
 

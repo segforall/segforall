@@ -20,11 +20,14 @@ You talk to the assistant in plain language, in English or Portuguese. It does t
 
 1. asks how much you already know and adjusts its explanations;
 2. helps you define the goal and, before training, the success criteria;
-3. inspects your dataset for problems such as duplicated images, masks that do not match their images and suspicious annotations;
-4. sets test images aside, to be evaluated only once;
-5. writes the Colab notebook for your dataset;
-6. helps you follow the training and solve errors;
-7. keeps a record of decisions and of AI use, for your methods section.
+3. checks your files for patient identification before anything is uploaded;
+4. converts common formats to the layout nnU-Net expects;
+5. inspects your dataset for problems such as duplicated images and masks that do not match their images, and builds a page for an expert to review suspicious annotations;
+6. sets test images aside, to be evaluated only once;
+7. prepares the Colab training notebook for your dataset;
+8. tells you where an interrupted training stands and helps you solve errors;
+9. runs the trained model on new images;
+10. keeps a record of decisions and of AI use, and drafts a report for an article, which you complete.
 
 You still need images that **have already been annotated** (the structures outlined) by someone qualified. The plugin does not annotate images for you.
 
@@ -86,7 +89,8 @@ If you do not know an answer, say so: the assistant will help you find out.
 | 4. Test set | Sets test images aside | Do not change the list after training starts |
 | 5. Notebook | Writes the Colab notebook and says which files to upload to Google Drive | Upload the files, open the notebook on Colab, choose a GPU and run the cells in order |
 | 6. Training | Helps you read the logs and solve errors | Paste the error messages or share the log files |
-| 7. Results and records | Summarizes results, decisions and AI use | Check the images and numbers before using them |
+| 7. Results and records | Summarizes results, decisions and AI use, and drafts a report | Check the images and numbers; write the interpretation yourself |
+| 8. New images | Prepares the prediction notebook | Have an expert check the masks |
 
 Other useful requests:
 
@@ -100,7 +104,7 @@ If the session ends, reopen Claude Code in the same folder and ask it to continu
 
 - **Research use only.** Not for diagnosis or any clinical decision.
 - **Protect patient data.** Your images go to Google Drive and Colab, and what the assistant reads is sent to Anthropic. Remove patient identifiers (including those written inside files and on the images) and confirm that your ethics approval and your institution's rules allow it.
-- **Early version (0.1.0).** The workflow came from two training experiences (3D CT and 2D radiographs) and has not yet been validated on a new dataset. Review each step and report problems in [Issues](https://github.com/segforall/segforall/issues), without attaching patient data.
+- **Early version (0.2.0).** The workflow came from two training experiences (3D CT and 2D radiographs) and has not yet been validated on a new dataset. The generic training and prediction notebooks **have not yet been run on Colab**, and format conversion has not been validated on real exports. The patient identification check does not prove that data are anonymized. Review each step and report problems in [Issues](https://github.com/segforall/segforall/issues), without attaching patient data.
 
 ### License and credits
 
@@ -122,11 +126,14 @@ Você conversa com o assistente em linguagem comum, em português ou inglês. El
 
 1. pergunta o quanto você já sabe e ajusta as explicações;
 2. ajuda a definir o objetivo e, antes do treino, os critérios de sucesso;
-3. inspeciona o seu conjunto de dados em busca de problemas, como imagens duplicadas, máscaras que não correspondem às imagens e anotações suspeitas;
-4. separa imagens de teste, avaliadas uma única vez;
-5. escreve o notebook do Colab para o seu conjunto de dados;
-6. ajuda a acompanhar o treino e a resolver erros;
-7. mantém um registro das decisões e do uso de IA, útil para a seção de métodos.
+3. procura identificação de pacientes nos arquivos antes de qualquer envio;
+4. converte formatos comuns para o layout que o nnU-Net espera;
+5. inspeciona o seu conjunto de dados em busca de problemas, como imagens duplicadas e máscaras que não correspondem às imagens, e monta uma página para um especialista revisar anotações suspeitas;
+6. separa imagens de teste, avaliadas uma única vez;
+7. prepara o notebook de treino do Colab para o seu conjunto de dados;
+8. informa em que ponto está um treino interrompido e ajuda a resolver erros;
+9. roda o modelo treinado em imagens novas;
+10. mantém um registro das decisões e do uso de IA e rascunha um relatório para artigo, que você completa.
 
 Você ainda precisa de imagens **já anotadas** (com as estruturas contornadas) por alguém qualificado. O plugin não anota as imagens por você.
 
@@ -188,7 +195,8 @@ Se não souber responder algo, diga: o assistente ajuda a descobrir.
 | 4. Teste | Separa as imagens de teste | Não mude a lista depois que o treino começar |
 | 5. Notebook | Escreve o notebook do Colab e diz quais arquivos enviar ao Google Drive | Envie os arquivos, abra o notebook no Colab, escolha uma GPU e rode as células em ordem |
 | 6. Treino | Ajuda a ler os registros e resolver erros | Cole as mensagens de erro ou compartilhe os arquivos de registro |
-| 7. Resultados e registros | Resume resultados, decisões e uso de IA | Confira as imagens e os números antes de usá-los |
+| 7. Resultados e registros | Resume resultados, decisões e uso de IA e rascunha um relatório | Confira as imagens e os números; escreva você a interpretação |
+| 8. Imagens novas | Prepara o notebook de predição | Peça a um especialista que confira as máscaras |
 
 Outros pedidos úteis:
 
@@ -202,7 +210,7 @@ Se a sessão terminar, reabra o Claude Code na mesma pasta e peça para continua
 
 - **Somente para pesquisa.** Não serve para diagnóstico nem para decisão clínica.
 - **Proteja os dados dos pacientes.** Suas imagens vão para o Google Drive e o Colab, e o que o assistente lê é enviado à Anthropic. Remova os identificadores dos pacientes (inclusive os gravados dentro dos arquivos e sobre as imagens) e confirme que a aprovação ética e as regras da sua instituição (e a LGPD) permitem esse uso.
-- **Versão inicial (0.1.0).** O roteiro nasceu de duas experiências de treino (tomografia 3D e radiografias 2D) e ainda não foi validado em um conjunto de dados novo. Revise cada etapa e relate problemas em [Issues](https://github.com/segforall/segforall/issues), sem anexar dados de pacientes.
+- **Versão inicial (0.2.0).** O roteiro nasceu de duas experiências de treino (tomografia 3D e radiografias 2D) e ainda não foi validado em um conjunto de dados novo. Os notebooks genéricos de treino e de predição **ainda não foram executados no Colab**, e a conversão de formatos não foi validada com exportações reais. A checagem de identificação de pacientes não garante que os dados estejam anonimizados. Revise cada etapa e relate problemas em [Issues](https://github.com/segforall/segforall/issues), sem anexar dados de pacientes.
 
 ### Licença e créditos
 
